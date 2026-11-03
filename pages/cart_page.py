@@ -16,6 +16,7 @@ class CartPage(BasePage):
         tabs = self.driver.window_handles
         self.driver.switch_to.window(tabs[1])
 
+
     def fill_login_form(self, login, password):
         email_field = self.find(loc.email_field_loc)
         password_field = self.find(loc.password_field_loc)
@@ -24,27 +25,29 @@ class CartPage(BasePage):
         password_field.send_keys(password)
         button.click()
 
-    def check_text_alert(self, text):
+
+    def verify_text_alert(self, text):
         wait = WebDriverWait(self.driver, 10000)
         wait.until(
             EC.visibility_of_element_located(
                 (loc.allert_loc)
             )
         )
+        assert self.verify_element_text(loc.allert_loc, text)
 
-        text_error = self.driver.find_element(*loc.allert_loc).text
 
-        assert text_error == text
+    def verify_text_display_tel_loc_is(self, text):
+        #a = self.verify_element_text(loc.text_tel_loc, text)
+        assert self.verify_element_text(loc.text_tel_loc, text)
+        text = self.find(loc.text_button_loc)
+        assert text.is_displayed()
 
-    def check_text_display_tel_loc_is(self, text):
-        text_display_tel = self.find(loc.text_tel_loc)
-        assert text_display_tel.text == text
-        assert text_display_tel.is_displayed()
 
-    def check_text_button_sing_in(self, text):
-        text_button = self.find(loc.text_button_loc).text
-        assert text_button == text
+    def verify_text_button_sign_in(self, text):
+        assert self.verify_element_text(loc.text_button_loc, text)
 
-    def check_text_display_button_sing_in(self, text):
+
+    def verify_text_display_button_sign_in(self, text):
+        assert self.verify_element_text(loc.text_button_loc, text)
         button = self.find(loc.text_button_loc)
         assert button.is_displayed()

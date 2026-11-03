@@ -10,15 +10,18 @@ def driver():
     driver = webdriver.Chrome()
     driver.maximize_window()
     yield driver
-    driver.close()
+    driver.quit()
+
 
 @pytest.fixture()
 def cart_page(driver):
     return CartPage(driver)
 
+
 @pytest.fixture()
 def product_page(driver):
     return ProductPage(driver)
+
 
 @pytest.fixture()
 def shop_page(driver):

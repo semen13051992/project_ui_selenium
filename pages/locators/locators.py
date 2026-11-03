@@ -30,3 +30,5 @@ price_low_loc = (By.XPATH, '//*[@class="dropdown-item"]//*[text()="Price - Low t
 selected_sorting_loc = (By.XPATH, '//*[@class="d-none d-lg-inline"]')
 list_loc = (By.XPATH, '//*[@class="oi oi-view-list"]')
 product_loc = (By.XPATH, '//*[text()="Desk Stand with Screen"]')
+first_itemt = (By.CSS_SELECTOR, '.oe_currency_value:nth-child(1)')
+
