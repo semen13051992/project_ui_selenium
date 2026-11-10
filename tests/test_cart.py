@@ -8,12 +8,6 @@ def test_tel_is_displayed(cart_page):
 
 
 @pytest.mark.cart
-def test_text_button_sing_in(cart_page):
-    cart_page.open_page()
-    cart_page.verify_text_display_button_sign_in('Sign in')
-
-
-@pytest.mark.cart
 def test_button_sing_in_is_displayed(cart_page):
     cart_page.open_page()
     cart_page.verify_text_display_button_sign_in('Sign in')

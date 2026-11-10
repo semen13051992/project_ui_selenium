@@ -37,9 +37,8 @@ class CartPage(BasePage):
 
 
     def verify_text_display_tel_loc_is(self, text):
-        #a = self.verify_element_text(loc.text_tel_loc, text)
         assert self.verify_element_text(loc.text_tel_loc, text)
-        text = self.find(loc.text_button_loc)
+        text = self.find(loc.text_tel_loc)
         assert text.is_displayed()
 
 

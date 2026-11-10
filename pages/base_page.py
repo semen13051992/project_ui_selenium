@@ -32,12 +32,6 @@ class BasePage:
         return expected_text in text.strip()
 
 
-    def verify_elements_text(self, locator1: tuple, locator2: tuple):
-        text1 = self.find(locator1).text
-        text2 = self.find(locator2).text
-        return text1.strip() in text2.strip()
-
-
     def wait_for_element_visible(self, locator):
         wait = WebDriverWait(self.driver, 10)
         wait.until(
